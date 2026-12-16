@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"description": "Cellular modem control for CeraLive — @ceralive/modem-control library, bench CLI, and ModemManager-stack .deb packaging (Phase A, standalone).",
-	"license": "AGPL-3.0-only",
+	"license": "AGPL-3.0-or-later",
 	"packageManager": "bun@1.4.4",
 	"workspaces": [
 		"control",

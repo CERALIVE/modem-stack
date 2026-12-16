@@ -116,7 +116,7 @@ the repo is self-contained (see [`AGENTS.md`](AGENTS.md) → Rule D).
 
 ## License
 
-AGPL-3.0
+AGPL-3.0-or-later
 
 ## Huawei HiLink provider (Todo 24)
 

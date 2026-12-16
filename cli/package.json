@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"description": "modem-control bench CLI — probe/watch/apply/set-usb-mode/usage/certify/hil-cycle against real modems (the bench iteration surface).",
-	"license": "AGPL-3.0",
+	"license": "AGPL-3.0-or-later",
 	"bin": {
 		"modem-control": "./src/index.ts"
 	},
