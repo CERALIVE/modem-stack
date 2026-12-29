@@ -403,16 +403,31 @@ function normalizeSignal(
 	notes: ObservationDiagnosticNote[],
 ) {
 	const missing = signalRead ? ('not-reported' as const) : ('not-observed' as const);
+	const read = (dict: string, member: string): NormalizedMetric<number> => {
+		if (!hasRawDictMember(raw, dict, member)) return unknownMetric(missing, provenance());
+		const source = dictProvenance(dict, member);
+		const value = rawDictNumber(raw, dict, member);
+		if (value === undefined) {
+			notes.push({ code: 'field-shape-unrecognized', field: `${dict}.${member}` });
+			return unknownMetric('malformed', source);
+		}
+		return knownMetric(value, source);
+	};
+	const layer = (dict: string) => ({
+		rsrp: read(dict, 'rsrp'),
+		rsrq: read(dict, 'rsrq'),
+		snr: read(dict, 'snr'),
+	});
+	const layers = { nr5g: layer(SIGNAL_NR5G), lte: layer(SIGNAL_LTE) };
 	const extended = (metric: ExtendedSignalMetric): NormalizedMetric<number> => {
 		for (const dict of metric.dicts) {
-			if (!hasRawDictMember(raw, dict, metric.member)) continue;
-			const source = dictProvenance(dict, metric.member);
-			const value = rawDictNumber(raw, dict, metric.member);
-			if (value === undefined) {
-				notes.push({ code: 'field-shape-unrecognized', field: `${dict}.${metric.member}` });
-				return unknownMetric<number>('malformed', source);
+			const { member } = metric;
+			if (!hasRawDictMember(raw, dict, member)) continue;
+			if (member === 'rsrp' || member === 'rsrq' || member === 'snr') {
+				if (dict === SIGNAL_NR5G) return layers.nr5g[member];
+				if (dict === SIGNAL_LTE) return layers.lte[member];
 			}
-			return knownMetric(value, source);
+			return read(dict, member);
 		}
 		const source = provenance(metric.flat);
 		const value = rawNumber(raw, metric.flat);
@@ -444,6 +459,7 @@ function normalizeSignal(
 		rsrq: extended(RSRQ),
 		snr: extended(SNR),
 		sinr: extended(SINR),
+		layers,
 	};
 }
 

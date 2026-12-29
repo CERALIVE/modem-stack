@@ -201,6 +201,12 @@ are, so the preferred mode and the measurement-recency flag survive normalizatio
 
 ### Extended signal — the `Modem.Signal` per-RAT dicts
 
+For a side-by-side reading use `observation.value?.signal.layers`. ModemManager
+observations keep `lte` and `nr5g` separate, including when only one radio
+reports a measurement. Each has `rsrp` in dBm and `rsrq` and `snr` in dB.
+Check each metric's state. Other providers can omit `layers`. The summary
+below still works for callers that want just one value.
+
 `rsrp`, `rsrq`, `snr` and `sinr` are claimed for MM-managed modems from the
 `Modem.Signal` interface's own `a{sv}` properties, so a ModemManager device reports the
 same detail a Huawei or ZTE dongle always did. `rsrp` / `rsrq` / `snr` read `Nr5g` first

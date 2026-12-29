@@ -87,6 +87,10 @@ export type NormalizedCell = {
  * `unsupported` — a positive claim — for what it structurally cannot.
  */
 export type NormalizedSignal = {
+	/** Separate simultaneous readings when the provider can identify their radio. */
+	readonly layers?: Readonly<
+		Record<'lte' | 'nr5g', Readonly<Record<'rsrp' | 'rsrq' | 'snr', NormalizedMetric<number>>>>
+	>;
 	readonly quality: NormalizedMetric<number>;
 	/**
 	 * ModemManager's `SignalQuality` is a `(ub)` — a percentage AND a boolean saying

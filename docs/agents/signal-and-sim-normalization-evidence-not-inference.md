@@ -54,7 +54,10 @@ path are load-bearing, and each is pinned by a test:
   leg and the LTE anchor), so one has to be the reported reading. `rsrp`/`rsrq`/`snr` take
   `Nr5g` then `Lte`; `dbm` takes `Lte → Umts → Gsm → Evdo → Cdma`. Nothing is merged and
   nothing is averaged — `MetricProvenance.rawFields` carries `Signal.Nr5g.rsrp` rather than
-  a bare `Signal.rsrp`, and the unchosen dict is still in `raw`.
+  a bare `Signal.rsrp`. Both sets of readings are available in `signal.layers`
+  and the original dictionaries remain in `raw`. A flat reading without a radio
+  identifier can supply the summary only. Neither layer inherits a reading
+  from the other.
 - **SINR comes from `Evdo` and from NOWHERE ELSE.** Checked against MM 1.24.2's own
   introspection rather than recalled: `sinr` is a member of the `Evdo` dict only — `Lte`
   and `Nr5g` publish `snr`, which is a different quantity and must never populate it (the

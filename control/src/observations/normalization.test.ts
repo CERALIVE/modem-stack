@@ -142,6 +142,24 @@ describe('ModemManager normalization', () => {
 		expect(MM.diagnostics.consumed).toContain('Signal.Nr5g');
 	});
 
+	test('an unread interface, malformed entry, and flat summary never populate the wrong layer', () => {
+		const unread = observation(normalizeModemManagerObservation({ modem: {} }, CONTEXT));
+		expect(unread.signal.layers?.lte.rsrp).toMatchObject({ reason: 'not-observed' });
+		const { signal } = observation(
+			normalizeModemManagerObservation(
+				{
+					modem: {},
+					signal: { Lte: [['rsrp', 'broken']], rsrq: -11 },
+				},
+				CONTEXT,
+			),
+		);
+		expect(signal.layers?.lte.rsrp).toMatchObject({ reason: 'malformed' });
+		expect(signal.layers?.nr5g.rsrp).toMatchObject({ reason: 'not-reported' });
+		expect(signal.rsrq).toMatchObject({ state: 'known', value: -11 });
+		expect(signal.layers?.lte.rsrq).toMatchObject({ reason: 'not-reported' });
+	});
+
 	test('Given every RAT dict empty, when normalized, then each metric is a READ-class unknown and never a zero', () => {
 		const silent = observation(normalizeModemManagerObservation(MM_SIGNAL_SILENT_FIXTURE, CONTEXT));
 

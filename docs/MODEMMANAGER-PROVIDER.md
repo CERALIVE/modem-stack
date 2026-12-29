@@ -6,6 +6,12 @@ It uses the package's typed D-Bus transport directly. Command-line clients such 
 
 ## Runtime discovery
 
+`readSnapshot` preserves separate LTE and 5G readings from `Modem.Signal`.
+The measurements identify a radio technology, not a band or a serving cell.
+Registration distinguishes SMS-only, emergency, restricted local service and
+home or roaming service where circuit-switched fallback is not preferred.
+None of these labels proves Internet connectivity.
+
 The provider resolves a physical modem from `ObjectManager.GetManagedObjects`, then derives its
 generic controls from the interfaces and properties on that object. A modem does not need a catalog
 entry to expose current mode, signal, SIM, multi-SIM, or power state. Missing runtime evidence

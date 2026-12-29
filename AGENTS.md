@@ -62,6 +62,7 @@ Do not run release or package-build commands for a documentation-only change.
 | Certification catalog | [Catalog](docs/agents/certification-evidence-catalog-evidence-gated-human-revie.md) |
 | USB composition switches | [Composition](docs/agents/usb-composition-switch-runtime-offer-tiered-proof.md) |
 | ModemManager controls | [D-Bus provider](docs/agents/modemmanager-provider-typed-d-bus-runtime-discovered-gene.md) |
+| LTE and 5G readings, SIM evidence | [Signal and SIM](docs/agents/signal-and-sim-normalization-evidence-not-inference.md) |
 | NetworkManager saved/applied state | [Network adapter](docs/agents/networkmanager-adapter-saved-vs-applied-and-nothing-else.md) |
 | Huawei router | [HiLink](docs/agents/huawei-hilink-provider-todo-24.md) |
 | ZTE router | [GOFORM](docs/agents/zte-goform-provider-todo-25.md) |
