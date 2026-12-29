@@ -53,13 +53,23 @@ export function decodeMmState(state: number | undefined): string {
 	return state === undefined ? 'unknown' : (MM_STATES.get(state) ?? 'unknown');
 }
 
+// MMModem3gppRegistrationState, including limited service, not the modem power state.
+const REGISTRATION_STATES = new Map<number, string>([
+	[0, 'idle'],
+	[1, 'home'],
+	[2, 'searching'],
+	[3, 'denied'],
+	[5, 'roaming'],
+	[6, 'home-sms-only'],
+	[7, 'roaming-sms-only'],
+	[8, 'emergency-only'],
+	[9, 'home-csfb-not-preferred'],
+	[10, 'roaming-csfb-not-preferred'],
+	[11, 'attached-rlos'],
+]);
+
 export function decodeRegistrationState(state: number | undefined): string {
-	if (state === 0) return 'idle';
-	if (state === 1 || state === 6 || state === 7) return 'home';
-	if (state === 2) return 'searching';
-	if (state === 3) return 'denied';
-	if (state === 5 || state === 8 || state === 9) return 'roaming';
-	return state === 11 ? 'emergency-only' : 'unknown';
+	return state === undefined ? 'unknown' : (REGISTRATION_STATES.get(state) ?? 'unknown');
 }
 
 /**

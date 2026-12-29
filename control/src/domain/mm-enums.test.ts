@@ -17,7 +17,16 @@ describe('ModemManager enum normalization', () => {
 
 	test('decodes states, locks, and reject causes', () => {
 		expect(decodeMmState(11)).toBe('connected');
-		expect(decodeRegistrationState(9)).toBe('roaming');
+		expect(decodeRegistrationState(5)).toBe('roaming');
+		expect([6, 7, 8, 9, 10, 11].map(decodeRegistrationState)).toEqual([
+			'home-sms-only',
+			'roaming-sms-only',
+			'emergency-only',
+			'home-csfb-not-preferred',
+			'roaming-csfb-not-preferred',
+			'attached-rlos',
+		]);
+		expect(decodeRegistrationState(12)).toBe('unknown');
 		expect(decodeUnlockRequired(3)).toBe('sim-pin2');
 		expect(decodeNetworkRejectionError(8)).toBe('gprs-and-non-gprs-not-allowed');
 	});

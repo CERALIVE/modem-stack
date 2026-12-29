@@ -94,6 +94,30 @@ function reasonOf(metric: NormalizedMetric<number>): string {
 }
 
 describe('Modem.Signal RAT dicts reach NormalizedSignal through the provider', () => {
+	test('preserves both measurements on a dual-radio modem without a model match', async () => {
+		const signal = await signalOf({ ...NSA_SPEC, manufacturer: 'New', model: 'Unknown' });
+		expect(signal.layers?.lte.rsrp).toMatchObject({
+			state: 'known',
+			value: -104,
+			provenance: { rawFields: ['Signal.Lte.rsrp'] },
+		});
+		expect(signal.layers?.nr5g.rsrp).toEqual(signal.rsrp);
+		expect(signal.layers?.lte.snr).toMatchObject({ state: 'known', value: 4 });
+		expect(signal.layers?.nr5g.snr).toEqual(signal.snr);
+		expect(signal.layers?.lte.rsrq).toMatchObject({ state: 'known', value: -13.5 });
+		expect(signal.layers?.nr5g.rsrq).toEqual(signal.rsrq);
+	});
+
+	test('one radio never borrows missing measurements from the other', async () => {
+		const signal = await signalOf({
+			...NSA_SPEC,
+			extendedSignal: { Lte: { rsrp: -102 }, Nr5g: { snr: 0 } },
+		});
+		expect(signal.rsrp).toMatchObject({ state: 'known', value: -102 });
+		expect(signal.layers?.nr5g.rsrp).toMatchObject({ state: 'unknown', reason: 'not-reported' });
+		expect(signal.layers?.lte.snr).toMatchObject({ state: 'unknown', reason: 'not-reported' });
+		expect(signal.layers?.nr5g.snr).toMatchObject({ state: 'known', value: 0 });
+	});
 	test('an NSA attach yields rsrp/rsrq/snr, each attributed to the dict it came from', async () => {
 		const signal = await signalOf(NSA_SPEC);
 
